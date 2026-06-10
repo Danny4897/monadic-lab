@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonadicSharp Lab — Learn Railway-Oriented Programming in C#, interactively</title>
+  <meta name="description" content="An interactive playground for Railway-Oriented Programming in C#. Toggle failures, watch Result<T> short-circuit, and learn functional error handling — by the creator of MonadicSharp." />
+  <meta property="og:title" content="MonadicSharp Lab" />
+  <meta property="og:description" content="The interactive way to learn Railway-Oriented Programming in C#." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚂</text></svg>" />
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Monadic<span>Sharp</span> Lab</a>
+  <span class="spacer"></span>
+  <a class="nav-link" href="#visualizer">Visualizer</a>
+  <a class="nav-link" href="#lessons">Katas</a>
+  <a class="nav-link" href="#pro">Pro</a>
+  <a class="nav-link" href="#about">About</a>
+  <a class="btn ghost" href="https://github.com/Danny4897/MonadicSharp" target="_blank" rel="noopener">GitHub ★</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <span class="badge">By the creator of the MonadicSharp ecosystem · 8 open-source packages</span>
+  <h1>Stop reading about monads.<br /><em>Drive the railway.</em></h1>
+  <p>The first interactive playground for Railway-Oriented Programming in C#.
+     Toggle failures, watch <code>Result&lt;T&gt;</code> short-circuit in real time,
+     and see why skipped steps are free compute.</p>
+  <div class="cta">
+    <a class="btn" href="#visualizer">▶ Try the visualizer</a>
+    <a class="btn ghost" href="#lessons">Start the katas</a>
+  </div>
+</div>
+
+<!-- ============ VISUALIZER ============ -->
+<section id="visualizer">
+  <div class="kicker">Interactive demo</div>
+  <h2>The Railway Visualizer</h2>
+  <p class="sub">An order-processing pipeline, the MonadicSharp way. <strong>Click any step to make it
+     fail</strong>, then run the pipeline: every step after a failure is skipped — no
+     <code>try/catch</code>, no null checks, no wasted compute.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-toolbar">
+      <button class="btn" id="runBtn">▶ Run pipeline</button>
+      <button class="btn ghost" id="resetBtn">Reset (all succeed)</button>
+      <span class="hint">💡 click a step node to toggle OK / FAILS</span>
+    </div>
+
+    <div class="railway"><div class="track" id="track"></div></div>
+
+    <div class="viz-code" id="vizCode"></div>
+    <div class="viz-result" id="vizResult"></div>
+    <div class="viz-stats" id="vizStats"></div>
+  </div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="kicker">Learn by predicting</div>
+  <h2>Functional C# Katas</h2>
+  <p class="sub">Each kata shows real MonadicSharp code and asks you to predict the outcome.
+     Answers aren't hard-coded — they're <em>computed live</em> by a JavaScript port of the
+     library's semantics. New katas ship regularly.</p>
+  <div class="lesson-grid" id="lessonGrid"></div>
+</section>
+
+<!-- ============ PRO ============ -->
+<section id="pro">
+  <div class="kicker">For teams</div>
+  <h2>Take your team off the try/catch treadmill</h2>
+  <p class="sub">The Lab is free and open source. For teams adopting functional error handling
+     in production .NET codebases, there's more.</p>
+
+  <div class="tiers">
+    <div class="tier">
+      <h3>Lab</h3>
+      <div class="price">Free</div>
+      <ul>
+        <li>Railway visualizer</li>
+        <li>All public katas</li>
+        <li>MIT-licensed, open source</li>
+      </ul>
+      <a class="btn ghost" href="#lessons">Start now</a>
+    </div>
+    <div class="tier featured">
+      <h3>Team Workshop</h3>
+      <div class="price">Let's talk</div>
+      <ul>
+        <li>Live half-day workshop (remote)</li>
+        <li>Refactor <em>your</em> code to Result&lt;T&gt;</li>
+        <li>Green-code pipeline review</li>
+        <li>Custom katas on your domain</li>
+      </ul>
+      <a class="btn" href="mailto:angelodaniele7@gmail.com?subject=MonadicSharp%20Team%20Workshop">Get in touch</a>
+    </div>
+    <div class="tier">
+      <h3>Consulting</h3>
+      <div class="price">Project-based</div>
+      <ul>
+        <li>.NET architecture &amp; review</li>
+        <li>AI-agent pipelines on .NET</li>
+        <li>Library &amp; SDK design</li>
+      </ul>
+      <a class="btn ghost" href="mailto:angelodaniele7@gmail.com?subject=Consulting">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="kicker">Who builds this</div>
+      <h2>Danny — creator of MonadicSharp</h2>
+      <p class="sub" style="margin-bottom:0">Solo founder of the MonadicSharp ecosystem: a functional
+         core library plus packages for AI agents, recovery, DI, Azure and more — all built,
+         documented, tested and shipped by one person. This Lab is both a learning tool and a
+         living proof of how I design software: explicit errors, composable pipelines,
+         zero wasted compute.</p>
+      <div class="links">
+        <a class="btn ghost" href="https://github.com/Danny4897" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://danny4897.github.io/MonadicSharp/" target="_blank" rel="noopener">Ecosystem docs</a>
+        <a class="btn" href="mailto:angelodaniele7@gmail.com?subject=Hello%20from%20the%20Lab">Hire me</a>
+      </div>
+    </div>
+    <div class="viz-code" style="margin-top:0"><span class="cl"><span class="cm">// my job search, the MonadicSharp way</span></span>
+<span class="cl"><span class="kw">var</span> career = <span class="me">FindCompany</span>(c => c.ShipsRealSoftware)</span>
+<span class="cl">    .<span class="me">Where</span>(c => c.Values.Contains(<span class="st">"craft"</span>),</span>
+<span class="cl">           <span class="st">"culture mismatch"</span>)</span>
+<span class="cl">    .<span class="me">Bind</span>(c => <span class="me">Interview</span>(c))</span>
+<span class="cl">    .<span class="me">Map</span>(offer => offer.Accept());</span>
+<span class="cl"></span>
+<span class="cl"><span class="cm">// no exceptions. just honest signatures.</span></span></div>
+  </div>
+</section>
+
+<div class="modal-back" id="modalBack"></div>
+
+<footer>
+  MonadicSharp Lab · MIT License · built with zero frameworks and zero build steps ·
+  <a href="https://github.com/Danny4897/MonadicSharp" target="_blank" rel="noopener">MonadicSharp on GitHub</a>
+</footer>
+
+<script src="assets/engine.js"></script>
+<script src="assets/lessons.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
